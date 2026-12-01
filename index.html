@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleksei Meritt-Powell</title>
+<meta name="description" content="Aerospace engineering portfolio of Aleksei Meritt-Powell: liquid ablative and hybrid rocket engines, injector design, FEA and machining at UCLA Rocket Project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   an engine test log: plain, specific numbers, first person
+  IDEA    a test data sheet: hot-fire photo as the cover, ruled sections, mono spec data
+  PICTURE the real hardware: hot fire across the header, CAD with numbered callouts in each project
+  COLOUR/TYPE white sheet, near-black ink, one test-stand red; graphite at night. Archivo (condensed for titles) + IBM Plex Mono
+  LAYOUT  1100px page, 680px text, image/text rows that stack on phones
+
+  EDITING TIP: change the colors in :root to restyle the whole site.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121417);
+  --ink:light-dark(#15181c,#e8ebee);
+  --muted:light-dark(#5d656e,#9aa3ac);
+  --rule:light-dark(#dde1e6,#2a3036);
+  --soft:light-dark(#f3f5f7,#1a1e22);
+  --accent:light-dark(#c42a1c,#ff6a55);
+  --band:#0b0c0e; --band-ink:#eef0f3; --band-muted:#a3abb4; --band-accent:#ff7a5f;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+img{display:block;max-width:100%;height:auto}
+p{margin:0 0 16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8.5vw,92px);font-weight:800;font-stretch:72%;line-height:.92;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,48px);font-weight:800;font-stretch:75%;line-height:1}
+h3{font-size:clamp(22px,2.8vw,27px);font-weight:600;font-stretch:85%;line-height:1.1}
+h4{font-size:19px;font-weight:600;line-height:1.25;margin:32px 0 10px}
+.page{max-width:1100px;margin-inline:auto;padding:0 20px 48px}
+.text{max-width:680px}
+.meta{font:400 13.5px/1.6 var(--mono);color:var(--muted);margin:0}
+.flag{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* ---------- header band with hot-fire cover ---------- */
+.band{background:var(--band);color:var(--band-ink)}
+.cover{position:relative;height:clamp(190px,30vw,400px);overflow:hidden;margin:0}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:35% 55%}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--band))}
+.cover figcaption{position:absolute;right:max(20px,calc((100vw - 1100px)/2 + 20px));bottom:10px;z-index:1;font:400 12px/1.5 var(--mono);color:var(--band-muted);margin:0;text-align:right;max-width:60%}
+.band-in{max-width:1100px;margin-inline:auto;padding:8px 20px 48px}
+.band .intro{font-size:clamp(18px,2.1vw,21px);line-height:1.45;max-width:640px;margin:20px 0 18px;color:var(--band-ink)}
+.links{font:400 13.5px/1.6 var(--mono);color:var(--band-muted);display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.links a{color:var(--band-accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 0;padding-top:16px;border-top:1px solid #23272c;font:500 13.5px/1.5 var(--mono)}
+.jump a{color:var(--band-ink);text-decoration:none;padding:6px 0}
+.jump a:hover{color:var(--band-accent)}
+
+/* ---------- project accordions ---------- */
+section.proj{border-top:1px solid var(--rule)}
+section.proj:first-of-type{margin-top:40px}
+section.proj:last-of-type{border-bottom:1px solid var(--rule)}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.chev{width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s,border-color .15s;margin:0 6px 8px 0}
+details[open]>summary .chev{transform:rotate(225deg);margin:8px 6px 0 0}
+details.acc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:28px 0}
+details.acc>summary h2{margin:0 0 8px;transition:color .15s}
+details.acc>summary .chev{grid-column:2;grid-row:1/span 2}
+details.acc>summary:hover h2,details.sub>summary:hover h3{color:var(--accent)}
+details>summary:hover .chev{border-color:var(--accent)}
+.acc-body{padding:4px 0 60px}
+.lead{font-size:19px;line-height:1.5;max-width:720px;margin-bottom:28px}
+.subs{margin-top:44px;border-bottom:1px solid var(--rule)}
+details.sub{border-top:1px solid var(--rule)}
+details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0}
+details.sub>summary h3{transition:color .15s}
+details.sub>summary .chev{width:10px;height:10px}
+.sub-body{padding:6px 0 42px}
+.toggles{display:flex;justify-content:flex-end;gap:18px;margin:0 0 4px;font:400 13px/1 var(--mono)}
+.toggles button{font:inherit;color:var(--muted);background:none;border:0;padding:10px 0;cursor:pointer;min-height:44px}
+.toggles button:hover{color:var(--accent)}
+
+/* ---------- layout rows ---------- */
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;margin:22px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin:22px 0}
+@media(max-width:860px){.row,.row.flip{grid-template-columns:1fr;gap:26px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- figures ---------- */
+figure{margin:24px 0}
+.row figure,.grid2 figure,.grid4 figure{margin:0}
+figcaption{font:400 12.5px/1.6 var(--mono);color:var(--muted);margin-top:10px}
+figcaption b{color:var(--ink);font-weight:500}
+.zoom{display:block;border:1px solid var(--rule);background:#fff;overflow:hidden;cursor:zoom-in}
+.zoom img{width:100%;transition:transform .5s}
+.zoom:hover img{transform:scale(1.02)}
+.zoom.photo{background:var(--soft)}
+.zoom.photo img{aspect-ratio:1/1;object-fit:cover}
+.zoom.render{background:#000}
+.zoom.render img{aspect-ratio:1/1;object-fit:contain}
+.callouts{position:relative}
+.n{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid #fff;font:500 12px/22px var(--mono);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+.key{list-style:none;padding:0;margin:12px 0 0;font:400 12.5px/1.75 var(--mono);color:var(--muted)}
+.key b{color:var(--accent);font-weight:500;margin-right:8px}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;margin:14px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:400 12.5px/1.6 var(--mono);color:var(--muted);border-bottom:1px solid var(--ink)}
+.specs th{font:400 12.5px/1.9 var(--mono);color:var(--muted);white-space:nowrap;width:1%;padding-right:26px}
+.nw{white-space:nowrap}
+
+/* ---------- stat + status ---------- */
+.stat{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0}
+.stat strong{display:block;font:800 clamp(28px,4.2vw,38px)/1 var(--display);font-stretch:75%;color:var(--accent);margin-bottom:8px}
+.stat p{margin:0;max-width:600px}
+ul.plain{list-style:none;padding:0;margin:0 0 18px}
+ul.plain li{position:relative;padding-left:22px;margin-bottom:7px}
+ul.plain li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%}
+ul.ok li::before{background:var(--accent)}
+ul.todo li::before{border:1.5px solid var(--muted)}
+.lh{font:500 12.5px/1.4 var(--mono);color:var(--muted);margin:0 0 12px}
+ul.bul{padding-left:20px;margin:0 0 18px}ul.bul li{margin-bottom:7px}
+
+/* ---------- footer ---------- */
+footer .band-in{padding:56px 20px 64px}
+footer .big{font:700 clamp(26px,4.6vw,44px)/1.05 var(--display);font-stretch:80%;color:var(--band-ink);text-decoration:none;border-bottom:3px solid var(--band-accent);display:inline-block;padding-bottom:4px;margin-bottom:22px;overflow-wrap:anywhere}
+footer p{font:400 13.5px/1.7 var(--mono);color:var(--band-muted);margin:0 0 8px;max-width:820px}
+footer p a{color:var(--band-accent)}
+footer b{color:var(--band-ink);font-weight:500}
+
+/* ---------- image viewer ---------- */
+#viewer{position:fixed;inset:0;z-index:40;background:rgba(10,12,14,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#viewer[hidden]{display:none}
+#viewer img{max-width:min(1600px,100%);max-height:100%;width:auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+@media(max-width:600px){
+  body{font-size:16.5px}
+  table{font-size:14.5px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .stack td{border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);display:block;font:400 11.5px/1.6 var(--mono);color:var(--muted)}
+  .specs th{white-space:normal;width:34%}
+  .cover figcaption{max-width:90%;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- edit mode (only visible while editing) ---------- */
+#edit-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(3vw,12px);background:#101317;color:#fff;font:400 13px/1.4 var(--mono);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#edit-bar[hidden],#edit-out[hidden]{display:none}
+#edit-bar span:first-child{margin-right:auto}
+#edit-bar button,#edit-out button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #3a4148;background:#1c2126;color:#fff;cursor:pointer}
+#edit-bar button[data-edit=copy]{background:#c42a1c;border-color:#c42a1c}
+#edit-msg{color:#ffc4b8;flex-basis:100%;min-height:1em}
+.editing body{padding-bottom:130px}
+.editing [contenteditable]{outline:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:3px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid var(--accent)}
+#edit-out{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+#edit-out>div{background:var(--bg);color:var(--ink);padding:20px;width:min(760px,100%)}
+#edit-out textarea{width:100%;height:50vh;font:12px/1.4 var(--mono);margin:8px 0 12px}
+
+/* ---------- thrust charts ---------- */
+.chart{position:relative;height:clamp(240px,34vw,360px)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart text{font:400 11.5px var(--mono);fill:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;margin:22px 0}
+.grid3 figure{margin:0}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.zoom.photo.tall img{aspect-ratio:3/4}
+ol.bul{padding-left:22px;margin:0 0 18px}ol.bul li{margin-bottom:8px}
+.steps figcaption b{color:var(--accent);margin-right:6px}
+.contour{height:clamp(190px,26vw,290px)}
+</style>
+</head>
+<body>
+<!--
+  ======================================================================
+  HOW TO EDIT THIS PAGE
+  - Quick text edits: open the site with #edit at the end of the address
+    (or press Ctrl/Cmd+Shift+E), click any text, then "Copy page HTML" and
+    paste it over everything in index.html on GitHub.
+  - Images: put the file in images/ and change both paths in
+    <a class="zoom" href="images/NAME.jpg"><img src="images/NAME.jpg" alt="..."></a>
+  - Callout dots on images: move them with --x and --y (percent of the image).
+  - Thrust charts: the data arrays LIQ and HYB are in the <script> at the bottom
+    (time in s, thrust in lbf, alternating).
+  - New sub-section in a project: copy a <details class="sub"> block.
+  - New project: copy a whole <section class="proj"> block.
+  - Start a section open: add the word open, e.g. <details class="sub" open>.
+  - Colors and fonts: the variables at the top of the <style> block.
+  ======================================================================
+-->
+
+<!-- ============================ HEADER ============================ -->
+<header class="band">
+  <figure class="cover">
+    <img src="images/liquid-hotfire.jpg" alt="Static hot fire of the Ares liquid ablative engine on the test stand at dusk">
+    <figcaption>Hot fire of the Ares liquid ablative engine, UCLA Rocket Project</figcaption>
+  </figure>
+  <div class="band-in">
+    <h1>Aleksei Meritt-Powell</h1>
+    <p class="intro">Aerospace Engineering at UCLA. Responsible Engineer for the liquid ablative engine at UCLA Rocket Project, and previously Hybrid Engine Lead.</p>
+    <p class="links">
+      <span>B.S. Aerospace Engineering, UCLA · 2029</span>
+      <span>U.S. Citizen</span>
+      <a href="mailto:aleksei.merittpowell@gmail.com">aleksei.merittpowell@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aleksei-meritt-powell">LinkedIn ↗</a>
+      <a href="resume.pdf">Resume ↗</a>
+    </p>
+    <nav class="jump" aria-label="Projects">
+      <a href="#liquid">Liquid engine</a><a href="#hybrid">Hybrid engines</a><a href="#anamorphosis">Optical inspection platform</a><a href="#payload">Balloon payload</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ============================ LIQUID ENGINE ============================ -->
+<section class="proj" id="liquid">
+<details class="acc" open>
+  <summary>
+    <h2>Liquid Ablative Engine</h2>
+    <p class="meta">Jul 2026 – present · Responsible Engineer, UCLA Rocket Project · <span class="flag">Hot-fired: 1,480 lbf vs 1,465 lbf target</span></p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <div class="row">
+      <figure>
+        <div class="callouts">
+          <a class="zoom" href="images/liquid-engine-assembly.jpg"><img src="images/liquid-engine-assembly.jpg" alt="SOLIDWORKS model of the liquid engine, exterior and section view showing injector, phenolic liner and graphite nozzle"></a>
+          <span class="n" style="--x:66%;--y:10%">1</span>
+          <span class="n" style="--x:79%;--y:40%">2</span>
+          <span class="n" style="--x:79%;--y:84%">3</span>
+        </div>
+        <ul class="key">
+          <li><b>1</b>Split-triplet injector</li>
+          <li><b>2</b>Phenolic ablative liner in the steel chamber</li>
+          <li><b>3</b>Graphite nozzle</li>
+        </ul>
+        <figcaption>The engine assembly in SOLIDWORKS, exterior and section.</figcaption>
+      </figure>
+      <div>
+        <p class="lead">A Q-class liquid engine burning LOX against a 75/25 ethanol–water fuel, cooled by a phenolic ablative liner. I own the whole engine from design through manufacturing and hot fire: the injector, combustion chamber, graphite nozzle, retaining and reducing rings, and liner.</p>
+        <table class="specs">
+          <tr><th>Thrust</th><td>1,465 lbf (Q-class)</td></tr>
+          <tr><th>Chamber pressure</th><td>375 psia</td></tr>
+          <tr><th>Propellants</th><td>LOX / 75–25 ethanol–water, O/F 1.3</td></tr>
+          <tr><th>Mass flow</th><td>6.71 lbm/s</td></tr>
+          <tr><th>Burn</th><td>14.9 s design</td></tr>
+          <tr><th>Nozzle</th><td>1.86 in throat, expansion ratio 5, L* 40 in</td></tr>
+          <tr><th>Injector</th><td>Unlike split-triplet impinging (FOOF), 23% fuel film cooling</td></tr>
+          <tr><th>Engine mass</th><td>21.3 lb</td></tr>
+          <tr><th>Target apogee</th><td>51,600 ft</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="stat">
+      <strong>~1,480 lbf steady thrust, within 1% of target</strong>
+      <p>Engine 2 of the first hot-fire campaign, at about 92% c* efficiency.</p>
+    </div>
+
+    <div class="subs">
+      <p class="toggles"><button type="button" data-all="open">Expand all</button><button type="button" data-all="close">Collapse all</button></p>
+
+      <details class="sub" open>
+        <summary><h3>Hot-fire results</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <figure style="margin-top:0">
+            <div class="chart" id="chart-liq" role="img" aria-label="Engine 2 thrust versus time: rises to about 1,480 lbf, holds near the 1,465 lbf target for about 12 seconds, then shuts down"></div>
+            <figcaption><b>Engine 2 thrust</b> from the load cell, 50 ms moving average. Dashed line: 1,465 lbf target.</figcaption>
+          </figure>
+          <div class="row" style="margin-top:28px">
+            <div class="text">
+              <p>We fired three engines in the first campaign.</p>
+              <ul class="bul">
+                <li><b>Engine 1</b> fired with no hardware damage, but low feed and chamber pressures tripped a redband fault, and the run reached about 1,200 lbf steady.</li>
+                <li><b>Engines 2 and 3</b> ran full duration and validated the 1,465 lbf thrust curve.</li>
+                <li><b>Burn time:</b> both came in 2–3 s short of the 14.9 s design because the LOX was underfilled.</li>
+              </ul>
+            </div>
+            <table class="specs">
+              <tr><th>Steady thrust</th><td>~1,480 lbf (target 1,465)</td></tr>
+              <tr><th>Peak</th><td>1,649 lbf, startup transient</td></tr>
+              <tr><th>Burn</th><td>12.7 s (LOX underfilled)</td></tr>
+              <tr><th>Total impulse</th><td>18,515 lbf·s (82.4 kN·s)</td></tr>
+              <tr><th>c* efficiency</th><td>~92%</td></tr>
+              <tr><th>LOX flow</th><td>1.69 kg/s (ideal 1.72)</td></tr>
+              <tr><th>Fuel flow</th><td>1.34 kg/s (ideal 1.32)</td></tr>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Engine sizing</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="text">
+            <p>I started from NASA CEA for LOX and 75/25 ethanol–water at O/F 1.3, which gave γ 1.127, c* 1,656 m/s and C<sub>f</sub> 1.489. I applied efficiencies of 0.90 on c* and 0.98 on C<sub>f</sub> and worked the geometry through with Huzel &amp; Huang.</p>
+            <ol class="bul">
+              <li><b>Flow:</b> 1,465 lbf at 375 psia needs 6.71 lbm/s, split into 3.79 lbm/s LOX and 2.92 lbm/s fuel.</li>
+              <li><b>Throat:</b> that flow sets a 1.86 in throat, 2.72 in².</li>
+              <li><b>Chamber:</b> a 40 in L* with a 3.75 in liner bore gives a 9.3 in cylindrical section.</li>
+              <li><b>Nozzle:</b> an expansion ratio of 5, from trajectory simulations trading boattail against apogee, gives a 4.16 in exit. Ideal expansion falls at about 3,300 ft.</li>
+            </ol>
+          </div>
+          <figure>
+            <div class="chart contour" id="contour" role="img" aria-label="Engine contour drawn to scale: 3.75 inch chamber for 9.3 inches, 45 degree converging section to a 1.86 inch throat, 15 degree diverging section to a 4.16 inch exit, about 15 inches overall"></div>
+            <figcaption><b>Internal contour, to scale,</b> drawn from the sizing numbers above.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Split-triplet injector</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <figure style="margin-top:0">
+            <div class="callouts">
+              <a class="zoom" href="images/injector-section.jpg"><img src="images/injector-section.jpg" alt="Section view of the split-triplet injector showing straight LOX passages and angled fuel passages"></a>
+              <span class="n" style="--x:41.8%;--y:84%">1</span>
+              <span class="n" style="--x:47%;--y:86%">2</span>
+            </div>
+            <ul class="key">
+              <li><b>1</b>LOX orifices (straight)</li>
+              <li><b>2</b>Fuel orifices (angled)</li>
+            </ul>
+            <figcaption>Injector section: each element is F-O-O-F, with two angled fuel jets impinging on a pair of LOX jets.</figcaption>
+          </figure>
+          <div class="row" style="margin-top:28px">
+            <div>
+              <p>The injector is an unlike impinging design with a FOOF split-triplet pattern. I sized the orifices for 20% stiffness (75 psi drop at 375 psia) with a heritage Cd of 0.7.</p>
+              <table class="specs">
+                <tr><th>LOX</th><td>24 × #48 (0.076 in), L/d 9.0</td></tr>
+                <tr><th>Fuel, impinging</th><td>24 × #52 (0.0635 in), L/d 5.6</td></tr>
+                <tr><th>Fuel, film cooling</th><td>24 × #65 (0.035 in), 23% of fuel</td></tr>
+              </table>
+              <p style="margin-top:16px">In ANSYS I loaded it with 375 psi chamber pressure, 450 psi manifold pressure and the bolt preloads. Peak stress was 19.11 ksi at the oxidizer-plate bolt connection, a margin of 0.20 on 6061-T6 at a 1.75 factor of safety. Contact gaps stayed under 0.003 in.</p>
+            </div>
+            <figure>
+              <a class="zoom" href="images/doublet-injector-cad.jpg"><img src="images/doublet-injector-cad.jpg" alt="Split-triplet injector CAD: isometric, top, side section and face views"></a>
+              <figcaption>Injector in SOLIDWORKS: top, face and section views.</figcaption>
+            </figure>
+          </div>
+          <figure>
+            <a class="zoom" href="images/doublet-injector-fea.jpg"><img src="images/doublet-injector-fea.jpg" alt="ANSYS static structural stress plots of the injector plate"></a>
+            <figcaption>Injector static structural analysis in ANSYS.</figcaption>
+          </figure>
+          <div class="row flip" style="margin-top:36px">
+            <div>
+              <h4 style="margin-top:0">Waterflow validation</h4>
+              <p>Our GSE team waterflowed the injector to measure its discharge coefficients:</p>
+              <ul class="bul">
+                <li><b>LOX side:</b> Cd 0.70, matching the design.</li>
+                <li><b>Fuel side:</b> Cd 0.65, about 7% less flow than designed at the same pressure drop. We attribute this to the higher L/d of the impinging orifices and the small film-cooling holes.</li>
+              </ul>
+              <p>The engine hit its target thrust in hot fire.</p>
+            </div>
+            <figure style="max-width:420px">
+              <a class="zoom photo tall" href="images/injector-waterflow.jpg"><img src="images/injector-waterflow.jpg" alt="Water streams from the injector face during a waterflow test"></a>
+              <figcaption>Waterflow test of the injector.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Ablative liner char depth</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="row">
+            <figure style="max-width:420px">
+              <a class="zoom photo tall" href="images/liner-char-section.jpg"><img src="images/liner-char-section.jpg" alt="A phenolic liner from a previous hot fire, cut in half lengthwise to show the black char layer"></a>
+              <figcaption>A liner from a previous hot fire, sectioned to measure char depth.</figcaption>
+            </figure>
+            <div>
+              <p>The phenolic liner is the engine's thermal protection, so its thickness sets both mass and whether the chamber survives the burn.</p>
+              <ol class="bul">
+                <li><b>Measured:</b> last year's liners, sectioned after a 13.1 s burn, charred 0.35 in deep at the top of the chamber and 0.20 in at the bottom.</li>
+                <li><b>Calibrated:</b> the Huzel &amp; Huang char-depth relation with NASA material data predicted 0.22 in. I backed out a correction factor of 1.61 from the deeper top reading.</li>
+                <li><b>Applied:</b> for this year's 14.9 s burn the model predicts 0.336 in of char. At a 1.5 factor of safety that sets a 0.505 in wall, down from 0.76 in on the heritage liner.</li>
+              </ol>
+              <table class="specs">
+                <tr><th>Model correction</th><td>1.61, from measured char</td></tr>
+                <tr><th>Predicted char</th><td>0.336 in at 14.9 s</td></tr>
+                <tr><th>Wall</th><td>0.505 in (heritage 0.76 in, −34%)</td></tr>
+                <tr><th>Liner mass</th><td>2.8 lb, linen phenolic</td></tr>
+              </table>
+              <p class="meta" style="margin-top:10px">Conservative: the model does not credit film cooling.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Structural margins</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body text">
+          <p>I checked every load path at a 1.75 factor of safety against 375 psi chamber pressure.</p>
+          <div class="tbl"><table class="stack">
+            <thead><tr><th>Part</th><th>Check</th><th class="num">Margin</th></tr></thead>
+            <tbody>
+              <tr><td>Injector oxidizer plate</td><td>ANSYS von Mises, 19.11 ksi on 6061-T6</td><td class="num">0.20</td></tr>
+              <tr><td>Injector-to-flange bolts</td><td>Joint separation</td><td class="num">0.65</td></tr>
+              <tr><td>Oxidizer-plate bolts</td><td>Joint separation</td><td class="num">4.33</td></tr>
+              <tr><td>Injector bolt holes</td><td>Bearing, 4.03 ksi</td><td class="num">6.95</td></tr>
+              <tr><td>Chamber tube, A513 1020, 0.12 in wall</td><td>Hoop stress, 7.44 ksi</td><td class="num">3.61</td></tr>
+              <tr><td>Graphite nozzle</td><td>Compression, 3.49 ksi</td><td class="num">1.95</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Pintle injector (design study)</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I'm leading a design study of a LOX-centered pintle injector as a higher-efficiency alternative to the heritage impinging design. It won't be hot-fired, so this work is design and analysis only. LOX exits radially through 22 slots and a row of 22 holes into an axial fuel sheet.</p>
+          <p class="text">Centering the LOX makes sealing and manufacturing easier, simplifies film-cooling distribution, and keeps a fuel-rich layer at the wall. The design driver is tip survival in the oxidizer-rich recirculation zone under the tip. Three features protect it:</p>
+          <ul class="bul text">
+            <li>an internal insert nozzle that speeds up LOX flow behind the tip</li>
+            <li>8 LOX face-cooling doublets</li>
+            <li>a one-piece additively manufactured CuCrZr post</li>
+          </ul>
+          <figure>
+            <a class="zoom" href="images/pintle-flow-split.jpg"><img src="images/pintle-flow-split.jpg" alt="Section of the pintle injector assembly showing fuel and LOX paths, film cooling and tip face cooling"></a>
+            <figcaption>Flow paths: fuel to the mixing annulus and film cooling, LOX through the post with 8% going to tip face cooling.</figcaption>
+          </figure>
+          <div class="row" style="margin-top:28px">
+            <div class="tbl" style="margin-top:0"><table class="stack">
+              <thead><tr><th>Parameter</th><th>Target</th><th class="num">Design</th></tr></thead>
+              <tbody>
+                <tr><td>Chamber / pintle diameter</td><td>3–5</td><td class="num">3.94</td></tr>
+                <tr><td>Skip length / pintle diameter</td><td>~0.9–1.0</td><td class="num">1.0</td></tr>
+                <tr><td>Blockage factor</td><td>0.30–0.86</td><td class="num">0.60</td></tr>
+                <tr><td>Total momentum ratio</td><td>0.75–1.5</td><td class="num">1.17</td></tr>
+                <tr><td>Local momentum ratio</td><td>&gt;1.68, full penetration</td><td class="num">1.95</td></tr>
+                <tr><td>Spray half-angle</td><td>—</td><td class="num">62.8°</td></tr>
+              </tbody>
+            </table></div>
+            <figure>
+              <a class="zoom" href="images/pintle-thermal.jpg"><img src="images/pintle-thermal.jpg" alt="ANSYS steady-state thermal results on the pintle tip, maximum 218 K"></a>
+              <figcaption><b>Steady-state thermal FEA</b> of the tip, assuming 100% c*: it peaks at 218 K with LOX cooling the inside.</figcaption>
+            </figure>
+          </div>
+          <div class="grid3">
+            <figure>
+              <a class="zoom" href="images/pintle-post.jpg"><img src="images/pintle-post.jpg" alt="Render of the CuCrZr pintle post"></a>
+              <figcaption>Pintle post, CuCrZr.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/pintle-post-section.jpg"><img src="images/pintle-post-section.jpg" alt="Section of the pintle post showing LOX slots and holes near the tip"></a>
+              <figcaption>Post section with the LOX slot and hole rows.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/pintle-insert.jpg"><img src="images/pintle-insert.jpg" alt="6061 aluminum insert nozzle that guides LOX flow behind the pintle tip"></a>
+              <figcaption>Insert nozzle, 6061.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Manufacturing</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I programmed the Fusion CAM for the injector top plate and CNC-machined it, machined the steel chamber tube, and turned the graphite nozzles and phenolic liners on manual lathes. The injector body itself was outsourced.</p>
+          <h4>Injector top plate: CAM to finished part</h4>
+          <div class="grid3 steps">
+            <figure>
+              <a class="zoom photo" href="images/injector-cam.jpg"><img src="images/injector-cam.jpg" alt="Fusion 360 CAM toolpaths for the injector top plate"></a>
+              <figcaption><b>1</b> Top-plate toolpaths in Fusion CAM.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo" href="images/injector-cnc.jpg"><img src="images/injector-cnc.jpg" alt="Top plate being machined on a Haas CNC mill under flood coolant" style="object-position:50% 70%"></a>
+              <figcaption><b>2</b> Machining on the Haas CNC mill.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo" href="images/injector-top-plate.jpg"><img src="images/injector-top-plate.jpg" alt="Machined aluminum top plate bolted onto the injector, with its fittings bosses"></a>
+              <figcaption><b>3</b> Finished top plate, installed on the injector.</figcaption>
+            </figure>
+          </div>
+          <h4>Chamber and nozzle</h4>
+          <div class="grid3 steps">
+            <figure>
+              <a class="zoom photo" href="images/chamber-tube-mill.jpg"><img src="images/chamber-tube-mill.jpg" alt="Steel chamber tube clamped on a mill with an end mill at its edge"></a>
+              <figcaption><b>4</b> Machining the steel chamber tube on the mill.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo" href="images/chamber-tube-fixture.jpg"><img src="images/chamber-tube-fixture.jpg" alt="Chamber tube held in a ring fixture on the mill" style="object-position:50% 45%"></a>
+              <figcaption><b>5</b> Chamber tube held in a ring fixture.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo" href="images/graphite-nozzle-lathe.jpg"><img src="images/graphite-nozzle-lathe.jpg" alt="Graphite nozzle blank in a manual lathe chuck" style="object-position:50% 25%"></a>
+              <figcaption><b>6</b> Turning a graphite nozzle on the manual lathe.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Status</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="grid2" style="margin-top:0">
+            <div>
+              <p class="lh">Done</p>
+              <ul class="plain ok">
+                <li>Engine sized with NASA CEA and MATLAB</li>
+                <li>Split-triplet injector designed, analyzed and waterflowed; top plate machined in-house</li>
+                <li>Char-depth model calibrated to sectioned liners</li>
+                <li>Hot-fire campaign 1: three engines, target thrust reached</li>
+              </ul>
+            </div>
+            <div>
+              <p class="lh">Next</p>
+              <ul class="plain todo">
+                <li>Finish the pintle design study and structural analysis</li>
+                <li>Characterize liner ablation from this campaign</li>
+                <li>Hot-fire campaign 2</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</details>
+</section>
+
+<!-- ============================ HYBRID ENGINES ============================ -->
+<section class="proj" id="hybrid">
+<details class="acc">
+  <summary>
+    <h2>Hybrid Rocket Engines</h2>
+    <p class="meta">Jan – Jun 2026 · Hybrid Engine Lead, UCLA Rocket Project · <span class="flag">Flew to 13,400 ft</span></p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <div class="row">
+      <figure>
+        <a class="zoom photo" href="images/hybrid-hotfire.jpg"><img src="images/hybrid-hotfire.jpg" alt="Night static hot fire of the hybrid engine with a long orange plume" style="aspect-ratio:auto"></a>
+        <figcaption>Static hot fire of a 600 lbf HTPB / N₂O hybrid.</figcaption>
+      </figure>
+      <div>
+        <p class="lead">I led a 14-person team through design, machining and static hot fire of four Class O HTPB / nitrous oxide hybrid engines in four months, validating the heritage design while cutting mass.</p>
+        <table class="specs">
+          <tr><th>Engines</th><td>4 Class O hybrids, HTPB / N₂O</td></tr>
+          <tr><th>Thrust</th><td>600 lbf class, 658 lbf peak</td></tr>
+          <tr><th>Testing</th><td>3 successful static hot-fire campaigns, plus coldflows and waterflows</td></tr>
+          <tr><th>Flight</th><td>13,400 ft apogee (20,000 ft target)</td></tr>
+          <tr><th>Team</th><td>14 members across chamber, nozzle, fuel grain, injector and igniter</td></tr>
+          <tr><th>Tools</th><td>HRAP / MATLAB, NASA CEA, ANSYS, SOLIDWORKS, Fusion 360 CAM</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="stat">
+      <strong>~1 lb lighter, no more seal shearing</strong>
+      <p>A radial gap between the retaining ring and the nozzle lets the nozzle grow with heat, so the seal no longer depends on compressing the fuel grain.</p>
+    </div>
+
+    <div class="subs">
+      <p class="toggles"><button type="button" data-all="open">Expand all</button><button type="button" data-all="close">Collapse all</button></p>
+
+      <details class="sub">
+        <summary><h3>Hot fire vs. HRAP prediction</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <figure style="margin-top:0">
+            <div class="chart" id="chart-hyb" role="img" aria-label="Hybrid hot-fire thrust versus time: peaks near 658 lbf, regresses to about 455 lbf by 7.5 seconds, then tails off"></div>
+            <figcaption><b>Hot-fire thrust</b>, filtered load-cell data.</figcaption>
+          </figure>
+          <div class="row" style="margin-top:28px">
+            <div class="text">
+              <p>I modeled the engine in HRAP before testing. The measured peak landed within 1% of the prediction, and total impulse came in about 6% under.</p>
+              <p class="meta">HRAP inputs: 70 × 1.2 mm injector orifices (Cd 0.48), 1.058 in throat, expansion ratio 5.63, 30 lbm N₂O at 650 psi, 1.5 × 3.875 × 23.65 in grain, 80% c* efficiency.</p>
+            </div>
+            <div class="tbl" style="margin-top:0"><table>
+              <thead><tr><th></th><th class="num">Hot fire</th><th class="num">HRAP</th><th class="num">Diff.</th></tr></thead>
+              <tbody>
+                <tr><td>Peak thrust</td><td class="num">2,925 N</td><td class="num">2,915 N</td><td class="num">+0.3%</td></tr>
+                <tr><td>Total impulse</td><td class="num">23,290 N·s</td><td class="num">24,713 N·s</td><td class="num">−5.8%</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Design changes</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="grid2">
+            <figure>
+              <a class="zoom" href="images/hybrid-nozzle-before.jpg"><img src="images/hybrid-nozzle-before.jpg" alt="Section of the earlier nozzle assembly retained by grain compression"></a>
+              <figcaption><b>Before:</b> nozzle sealed by grain compression.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/hybrid-nozzle-after.jpg"><img src="images/hybrid-nozzle-after.jpg" alt="Section and isometric view of the new nozzle with a bolted retaining ring"></a>
+              <figcaption><b>After:</b> bolted retaining ring with a radial expansion gap.</figcaption>
+            </figure>
+          </div>
+          <div class="tbl"><table class="stack">
+            <thead><tr><th>Change</th><th>Why</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Radial gap between retaining ring and nozzle</td><td>Sealing relied on grain compression, and the seal sheared as parts expanded</td><td>Seal shearing resolved; assembly ~1 lb lighter</td></tr>
+              <tr><td>Triangular O-ring groove on the injector</td><td>Tighter sealing tolerances</td><td>Hydrostatic test to 1.5× MEOP passed</td></tr>
+              <tr><td>Larger injector manifold with 1/8″ fillets</td><td>Even pressure across the injector face</td><td>More uniform pressure distribution</td></tr>
+              <tr><td>Engine geometry iterated from test data</td><td>Hot-fire, coldflow and waterflow results</td><td>Better combustion performance, no thermal burnthrough</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Analysis and modeling</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="row flip">
+            <figure>
+              <a class="zoom" href="images/hybrid-nozzle-fea.jpg"><img src="images/hybrid-nozzle-fea.jpg" alt="ANSYS maximum principal stress plots of the hybrid nozzle"></a>
+              <figcaption>ANSYS Static Structural, maximum principal stress in the nozzle.</figcaption>
+            </figure>
+            <div>
+              <p>I modeled thrust with HRAP in MATLAB and optimized the propellant ratio in NASA CEA.</p>
+              <p>For structures, I analyzed the injector manifold and the nozzle in ANSYS and SOLIDWORKS before committing to machining.</p>
+            </div>
+          </div>
+          <figure>
+            <a class="zoom" href="images/hybrid-engine-section.jpg"><img src="images/hybrid-engine-section.jpg" alt="Section views of the hybrid engine assembly, with and without boattail and igniter clamp"></a>
+            <figcaption>Engine assembly cross-section, alone and with boattail and igniter clamp.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Machining and flight</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I machined all four graphite nozzles on manual lathes and directed the CAM and CNC work for the injector manifolds. The team machined across aluminum, graphite and phenolic.</p>
+          <p class="text">In flight the engine performed nominally. The oxidizer tank was underfilled on the pad, so the rocket reached 13,400 ft instead of its 20,000 ft target.</p>
+          <div class="grid4">
+            <figure>
+              <a class="zoom photo tall" href="images/hybrid-launch-pad.jpg"><img src="images/hybrid-launch-pad.jpg" alt="The rocket leaving the launch tower in the desert"></a>
+              <figcaption>Liftoff.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo tall" href="images/hybrid-launch.jpg"><img src="images/hybrid-launch.jpg" alt="The rocket climbing under hybrid power against a blue sky"></a>
+              <figcaption>Ascent.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo tall" href="images/showerhead-injector.jpg"><img src="images/showerhead-injector.jpg" alt="Machined aluminum showerhead injector"></a>
+              <figcaption>Showerhead injector.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom photo tall" href="images/hybrid-nozzle.jpg"><img src="images/hybrid-nozzle.jpg" alt="Hybrid rocket nozzle"></a>
+              <figcaption>Hybrid nozzle.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary><h3>Leading the team</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body text">
+          <p>I ran the weekly engine meetings and coordinated progress across the chamber, nozzle, fuel grain, injector and igniter subsystems. I also mentored new members in precision machining and propulsion safety.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</details>
+</section>
+
+<!-- ============================ ANAMORPHOSIS ============================ -->
+<section class="proj" id="anamorphosis">
+<details class="acc">
+  <summary>
+    <h2>Optical Inspection Platform</h2>
+    <p class="meta">Jun – Aug 2026 · Systems Engineering Intern, Anamorphosis Networks · Kyoto, Japan · <span class="flag">700+ part assembly</span></p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <div class="row flip">
+      <div>
+        <p class="lead">Mechanical housings for an AI-powered visual defect-detection platform. I owned a 700+ part SOLIDWORKS assembly integrating optical sensors, illumination hardware and structural enclosures.</p>
+        <ul class="bul">
+          <li>Designed custom hardware from production drawings, including sensor and light mounts, a diffuse illumination dome for defect imaging, and touchscreen tablet enclosures.</li>
+          <li>Ran component trade studies with the Misumi database, managed BOM sourcing across Japanese and international shops, and delivered production-ready hardware ahead of schedule.</li>
+          <li>Worked with manufacturing engineers to cut CNC milling and turning lead times, communicating revisions daily within a multilingual team.</li>
+        </ul>
+      </div>
+      <figure>
+        <a class="zoom" href="images/anamorphosis-inspection-system.jpg"><img src="images/anamorphosis-inspection-system.jpg" alt="SOLIDWORKS model of the brick defect inspection system frame and enclosure"></a>
+        <figcaption>Brick defect inspection system.</figcaption>
+      </figure>
+    </div>
+    <div class="grid2" style="margin-top:40px">
+      <figure>
+        <a class="zoom" href="images/anamorphosis-dome.jpg"><img src="images/anamorphosis-dome.jpg" alt="Diffuse illumination dome with a camera port at the top"></a>
+        <figcaption>Diffuse illumination dome for defect imaging, designed from production drawings.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="images/anamorphosis-dome-bottom.jpg"><img src="images/anamorphosis-dome-bottom.jpg" alt="Underside of the illumination dome showing the mounting flange and camera aperture"></a>
+        <figcaption>Underside: mounting flange and camera aperture.</figcaption>
+      </figure>
+    </div>
+    <div class="grid3">
+      <figure>
+        <a class="zoom render" href="images/anamorphosis-conveyor-1.jpg"><img src="images/anamorphosis-conveyor-1.jpg" alt="Conveyor system 1 with camera gantry"></a>
+        <figcaption>Conveyor system 1.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom render" href="images/anamorphosis-illumination.jpg"><img src="images/anamorphosis-illumination.jpg" alt="Sliding floor and defect illumination system"></a>
+        <figcaption>Sliding floor and defect illumination system.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom render" href="images/anamorphosis-conveyor-2.jpg"><img src="images/anamorphosis-conveyor-2.jpg" alt="Conveyor system 2 with sensor gantry"></a>
+        <figcaption>Conveyor system 2.</figcaption>
+      </figure>
+    </div>
+  </div>
+</details>
+</section>
+
+<!-- ============================ BALLOON PAYLOAD ============================ -->
+<section class="proj" id="payload">
+<details class="acc">
+  <summary>
+    <h2>High-Altitude Balloon Payload</h2>
+    <p class="meta">Oct 2023 – Apr 2025 · Project Manager &amp; Payload Design Engineer, Northrop Grumman HIP · <span class="flag">Reached 20 km</span></p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <p class="lead">A stratospheric balloon payload to measure atmospheric conditions, from requirements to flight. As project manager I ran meetings, delegated tasks and recovered the timeline after delays to make the launch.</p>
+    <figure>
+      <a class="zoom" href="images/payload-flight-hardware.jpg"><img src="images/payload-flight-hardware.jpg" alt="Flight payload with labeled parachute, camera, Raspberry Pi, altimeter, GPS, radio antenna, battery pack and protective case"></a>
+      <figcaption>The flight payload, with its avionics labeled.</figcaption>
+    </figure>
+    <div class="row" style="margin-top:36px">
+      <table class="specs">
+        <tr><th>Enclosure</th><td>8″ × 6″ × 7″ insulated, aerodynamic styrofoam</td></tr>
+        <tr><th>Flight computer</th><td>Raspberry Pi Zero 2</td></tr>
+        <tr><th>Sensors</th><td>BMP388 altimeter, NEO-6M GPS</td></tr>
+        <tr><th>Telemetry</th><td>DRA818V radio, APRS</td></tr>
+        <tr><th>Bench verification</th><td>100+ samples per component; 0.076 °C temperature accuracy; &lt; 55 ms trip time</td></tr>
+        <tr><th>CAD</th><td>Onshape</td></tr>
+      </table>
+      <div>
+        <p>I designed the enclosure to protect the avionics from stratospheric cold, wind and landing impact, hand-soldered the altimeter and radio circuits, and wrote Python test scripts to verify each sensor before flight.</p>
+        <p>The radio link failed in flight and we received no telemetry. Afterward I ran a retrospective that traced the problem to radio licensing bottlenecks, and we made verification steps mandatory for future campaigns.</p>
+      </div>
+    </div>
+    <figure>
+      <a class="zoom" href="images/payload-cad-drawing.jpg"><img src="images/payload-cad-drawing.jpg" alt="Payload avionics board layout, enclosure CAD and technical drawing"></a>
+      <figcaption>Avionics layout, enclosure CAD and technical drawing.</figcaption>
+    </figure>
+  </div>
+</details>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="band" id="contact"><div class="band-in">
+  <a class="big" href="mailto:aleksei.merittpowell@gmail.com">aleksei.merittpowell@gmail.com</a>
+  <p><a href="https://www.linkedin.com/in/aleksei-meritt-powell">LinkedIn ↗</a> · <a href="resume.pdf">Resume ↗</a></p>
+  <p><b>Design &amp; analysis</b> SOLIDWORKS, Onshape, ANSYS FEA, NASA CEA, HRAP, OpenRocket, MATLAB</p>
+  <p><b>Manufacturing</b> CNC and manual mill and lathe, Fusion 360 CAM, precision inspection</p>
+  <p><b>Programming</b> Python, Java, MATLAB</p>
+  <p><b>Honors</b> Gilman International Scholar (2026) · WE@UCLA Engineering Leadership Academy · Autodesk Design &amp; Make Ambassador · Valedictorian, Oceanside HS (2025)</p>
+  <p>San Diego, CA · U.S. Citizen</p>
+</div></footer>
+
+<!-- full-size image viewer -->
+<div id="viewer" hidden><img alt=""></div>
+
+<!-- ============ EDIT MODE TOOLBAR (hidden unless editing) ============ -->
+<div id="edit-bar" hidden>
+  <span><b>Edit mode</b> · click any text to change it · drafts save in this browser</span>
+  <button type="button" data-edit="copy">Copy page HTML</button>
+  <button type="button" data-edit="discard">Discard changes</button>
+  <button type="button" data-edit="exit">Exit</button>
+  <span id="edit-msg" role="status"></span>
+</div>
+<div id="edit-out" hidden><div>
+  <p><b>Copy this, then paste it over everything in index.html on GitHub.</b></p>
+  <textarea readonly></textarea>
+  <button type="button" data-edit="closeout">Close</button>
+</div></div>
+
+<script>
+{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const KEY='amp-portfolio-draft-v1', REGIONS=['header','main','footer'];
+  const EDITABLE='header h1, header .intro, header .links span, header figcaption, main h2, main h3, main p:not(.toggles), main li, main th, main td, figcaption, .stat strong, footer p';
+  const origOpen=$$('details').map(d=>d.open);
+  const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+  const SIG=hash(REGIONS.map(s=>$(s).innerHTML).join('|'));
+  const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},
+               set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},
+               clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+  // Label table cells so wide tables stack neatly on phones
+  const label=()=>$$('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]}))});
+  label();
+  let editing=false, timer;
+
+  // Expand / collapse all
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;
+    const open=b.dataset.all==='open';b.closest('.subs').querySelectorAll('details.sub').forEach(d=>d.open=open)});
+
+  // Full-size image viewer
+  const viewer=$('#viewer');
+  document.addEventListener('click',e=>{const z=e.target.closest('a.zoom');if(!z||editing)return;
+    e.preventDefault();const img=viewer.querySelector('img');img.src=z.getAttribute('href');img.alt=z.querySelector('img')?.alt||'';viewer.hidden=false});
+  viewer.addEventListener('click',()=>viewer.hidden=true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.hidden=true});
+
+  // Open a project when a link points at it
+  const openHash=()=>{const id=location.hash.slice(1);const t=id&&id!=='edit'&&document.getElementById(id);if(!t)return;
+    let d=t.matches('details')?t:t.querySelector(':scope>details')||t.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}
+    t.scrollIntoView()};
+
+  // ---------- edit mode ----------
+  const msg=t=>{$('#edit-msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#edit-msg').textContent='',3000)};
+  const save=()=>store.set({sig:SIG,data:REGIONS.map(s=>$(s).innerHTML)});
+  function enter(){
+    if(editing)return;editing=true;const d=store.get();
+    if(d&&d.sig===SIG&&Array.isArray(d.data)&&d.data.length===REGIONS.length){REGIONS.forEach((s,i)=>$(s).innerHTML=d.data[i]);label();msg('Restored your unsaved draft')}
+    else if(d)store.clear();
+    document.documentElement.classList.add('editing');$('#edit-bar').hidden=false;
+    $$('details').forEach(x=>x.open=true);
+    $$(EDITABLE).forEach(el=>{el.contentEditable='true';el.spellcheck=true});
+  }
+  function exit(){
+    editing=false;document.documentElement.classList.remove('editing');$('#edit-bar').hidden=true;
+    $$('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')});
+    if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search);
+  }
+  function exportHTML(){
+    const c=document.documentElement.cloneNode(true);
+    c.classList.remove('editing');if(!c.className)c.removeAttribute('class');
+    c.removeAttribute('data-theme');c.removeAttribute('style');
+    c.querySelectorAll('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')});
+    c.querySelectorAll('[data-l]').forEach(el=>el.removeAttribute('data-l'));
+    c.querySelector('#edit-bar').hidden=true;c.querySelector('#edit-out').hidden=true;c.querySelector('#viewer').hidden=true;
+    c.querySelector('#viewer img').removeAttribute('src');c.querySelector('#edit-out textarea').textContent='';c.querySelectorAll('.chart').forEach(x=>x.innerHTML='');c.querySelector('#edit-msg').textContent='';
+    c.querySelectorAll('details').forEach((d,i)=>{if(origOpen[i])d.setAttribute('open','');else d.removeAttribute('open')});
+    return '<!DOCTYPE html>\n'+c.outerHTML;
+  }
+  document.addEventListener('input',()=>{if(editing){clearTimeout(timer);timer=setTimeout(save,400)}});
+  document.addEventListener('click',e=>{if(editing&&e.target.closest('summary'))e.preventDefault()},true);
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();editing?exit():enter();return}
+    if(editing&&e.key===' '&&e.target.closest('summary')){e.preventDefault();document.execCommand('insertText',false,' ')}
+  });
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-edit]');if(!b)return;const a=b.dataset.edit;
+    if(a==='exit')exit();
+    if(a==='closeout')$('#edit-out').hidden=true;
+    if(a==='discard'){store.clear();location.reload()}
+    if(a==='copy'){const html=exportHTML();
+      try{await navigator.clipboard.writeText(html);msg('Copied. Paste it over index.html on GitHub.')}
+      catch(err){const o=$('#edit-out');o.querySelector('textarea').value=html;o.hidden=false;o.querySelector('textarea').select()}}
+  });
+
+  // ---------- thrust charts (data: time s, thrust lbf, alternating) ----------
+  const LIQ=[-0.50,1,-0.47,1,-0.44,1,-0.41,1,-0.38,1,-0.35,1,-0.32,1,-0.29,1,-0.26,1,-0.23,1,-0.20,0,-0.17,-2,-0.14,-1,-0.11,2,-0.08,4,-0.05,7,-0.02,18,0.01,304,0.04,701,0.07,877,0.10,1048,0.13,1250,0.16,1348,0.19,1346,0.22,1352,0.25,1357,0.28,1440,0.31,1478,0.34,1455,0.37,1452,0.40,1453,0.43,1460,0.46,1467,0.49,1476,0.52,1490,0.55,1499,0.58,1501,0.61,1501,0.64,1499,0.67,1495,0.70,1497,0.73,1500,0.76,1501,0.79,1495,0.82,1493,0.85,1498,0.88,1493,0.91,1489,0.94,1487,0.97,1486,1.00,1480,1.03,1482,1.06,1485,1.09,1482,1.12,1479,1.15,1481,1.18,1486,1.21,1482,1.24,1474,1.27,1468,1.30,1469,1.33,1467,1.36,1463,1.39,1459,1.42,1461,1.45,1461,1.48,1456,1.51,1457,1.54,1456,1.57,1455,1.60,1451,1.63,1452,1.66,1449,1.69,1447,1.72,1446,1.75,1446,1.78,1440,1.81,1441,1.84,1439,1.87,1437,1.90,1436,1.93,1435,1.96,1438,1.99,1431,2.02,1429,2.05,1429,2.08,1429,2.11,1426,2.14,1425,2.17,1422,2.20,1420,2.23,1428,2.26,1431,2.29,1429,2.32,1430,2.35,1426,2.38,1430,2.41,1427,2.44,1423,2.47,1430,2.50,1426,2.53,1423,2.56,1424,2.59,1430,2.62,1437,2.65,1447,2.68,1469,2.71,1481,2.74,1494,2.77,1505,2.80,1503,2.83,1501,2.86,1504,2.89,1500,2.92,1501,2.95,1497,2.98,1488,3.01,1494,3.04,1485,3.07,1492,3.10,1493,3.13,1483,3.16,1489,3.19,1490,3.22,1485,3.25,1497,3.28,1483,3.31,1476,3.34,1470,3.37,1461,3.40,1461,3.43,1462,3.46,1462,3.49,1458,3.52,1465,3.55,1473,3.58,1479,3.61,1491,3.64,1487,3.67,1491,3.70,1496,3.73,1486,3.76,1485,3.79,1493,3.82,1497,3.85,1497,3.88,1500,3.91,1506,3.94,1494,3.97,1499,4.00,1500,4.03,1496,4.06,1492,4.09,1493,4.12,1480,4.15,1472,4.18,1471,4.21,1465,4.24,1472,4.27,1482,4.30,1481,4.33,1476,4.36,1478,4.39,1470,4.42,1474,4.45,1476,4.48,1472,4.51,1467,4.54,1461,4.57,1465,4.60,1461,4.63,1465,4.66,1473,4.69,1480,4.72,1488,4.75,1491,4.78,1498,4.81,1499,4.84,1505,4.87,1508,4.90,1514,4.93,1502,4.96,1487,4.99,1489,5.02,1487,5.05,1483,5.08,1481,5.11,1475,5.14,1472,5.17,1477,5.20,1478,5.23,1475,5.26,1470,5.29,1476,5.32,1482,5.35,1478,5.38,1479,5.41,1483,5.44,1484,5.47,1488,5.50,1478,5.53,1477,5.56,1478,5.59,1478,5.62,1478,5.65,1485,5.68,1482,5.71,1481,5.74,1482,5.77,1483,5.80,1484,5.83,1483,5.86,1483,5.89,1479,5.92,1480,5.95,1485,5.98,1482,6.01,1483,6.04,1484,6.07,1485,6.10,1483,6.13,1484,6.16,1486,6.19,1485,6.22,1486,6.25,1484,6.28,1483,6.31,1484,6.34,1482,6.37,1482,6.40,1486,6.43,1480,6.46,1483,6.49,1482,6.52,1484,6.55,1484,6.58,1485,6.61,1490,6.64,1491,6.67,1491,6.70,1492,6.73,1489,6.76,1494,6.79,1498,6.82,1494,6.85,1494,6.88,1495,6.91,1497,6.94,1494,6.97,1490,7.00,1486,7.03,1484,7.06,1481,7.09,1482,7.12,1481,7.15,1478,7.18,1482,7.21,1481,7.24,1478,7.27,1479,7.30,1482,7.33,1480,7.36,1480,7.39,1488,7.42,1489,7.45,1489,7.48,1488,7.51,1488,7.54,1491,7.57,1487,7.60,1486,7.63,1489,7.66,1486,7.69,1481,7.72,1482,7.75,1482,7.78,1479,7.81,1480,7.84,1477,7.87,1481,7.90,1479,7.93,1477,7.96,1480,7.99,1485,8.02,1481,8.05,1484,8.08,1484,8.11,1487,8.14,1493,8.17,1489,8.20,1494,8.23,1494,8.26,1490,8.29,1492,8.32,1493,8.35,1492,8.38,1494,8.41,1484,8.44,1474,8.47,1472,8.50,1475,8.53,1480,8.56,1479,8.59,1480,8.62,1480,8.65,1482,8.68,1483,8.71,1487,8.74,1492,8.77,1491,8.80,1497,8.83,1499,8.86,1500,8.89,1497,8.92,1499,8.95,1502,8.98,1503,9.01,1504,9.04,1501,9.07,1496,9.10,1492,9.13,1492,9.16,1492,9.19,1492,9.22,1493,9.25,1495,9.28,1495,9.31,1493,9.34,1493,9.37,1491,9.40,1490,9.43,1492,9.46,1494,9.49,1494,9.52,1497,9.55,1496,9.58,1487,9.61,1494,9.64,1494,9.67,1498,9.70,1498,9.73,1493,9.76,1497,9.79,1496,9.82,1494,9.85,1497,9.88,1494,9.91,1492,9.94,1490,9.97,1488,10.00,1494,10.03,1491,10.06,1492,10.09,1492,10.12,1496,10.15,1494,10.18,1488,10.21,1486,10.24,1490,10.27,1488,10.30,1487,10.33,1488,10.36,1491,10.39,1490,10.42,1487,10.45,1487,10.48,1489,10.51,1491,10.54,1491,10.57,1491,10.60,1493,10.63,1489,10.66,1489,10.69,1490,10.72,1491,10.75,1490,10.78,1492,10.81,1491,10.84,1493,10.87,1491,10.90,1489,10.93,1493,10.96,1490,10.99,1487,11.02,1463,11.05,1417,11.08,1418,11.11,1419,11.14,1418,11.17,1421,11.20,1434,11.23,1449,11.26,1461,11.29,1473,11.32,1469,11.35,1467,11.38,1469,11.41,1465,11.44,1460,11.47,1463,11.50,1468,11.53,1464,11.56,1462,11.59,1459,11.62,1460,11.65,1461,11.68,1465,11.71,1461,11.74,1460,11.77,1459,11.80,1461,11.83,1459,11.86,1462,11.89,1464,11.92,1453,11.95,1459,11.98,1460,12.01,1457,12.04,1451,12.07,1441,12.10,1438,12.13,1444,12.16,1443,12.19,1443,12.22,1444,12.25,1448,12.28,1449,12.31,1450,12.34,1447,12.37,1441,12.40,1433,12.43,1422,12.46,1398,12.49,1354,12.52,1252,12.55,1113,12.58,975,12.61,828,12.64,667,12.67,391,12.70,127,12.73,82,12.76,70,12.79,63,12.82,58,12.85,53,12.88,49,12.91,46,12.94,43,12.97,40,13.00,40,13.03,39,13.06,38,13.09,37,13.12,35,13.15,33,13.18,32,13.21,31,13.24,31,13.27,29,13.30,28,13.33,28,13.36,27,13.39,27,13.42,27,13.45,25,13.48,25,13.51,25,13.54,23,13.57,23,13.60,23,13.63,23,13.66,23,13.69,22,13.72,21,13.75,21,13.78,21,13.81,20,13.84,20,13.87,20,13.90,20,13.93,19,13.96,19,13.99,19,14.02,18,14.05,19,14.08,19,14.11,19,14.14,18,14.17,17,14.20,17,14.23,17,14.26,17,14.29,17,14.32,16,14.35,16,14.38,16,14.41,16,14.44,16,14.47,16,14.50,16,14.53,15,14.56,15,14.59,15,14.62,15,14.65,15,14.68,14,14.71,14,14.74,13,14.77,14,14.80,14,14.83,13,14.86,14,14.89,14,14.92,14,14.95,13,14.98,13,15.01,13,15.04,13,15.07,14,15.10,13,15.13,13,15.16,13,15.19,13];
+  const HYB=[0.00,238,0.03,278,0.07,319,0.10,361,0.14,402,0.17,441,0.21,479,0.25,513,0.28,545,0.32,574,0.35,599,0.39,620,0.43,636,0.46,648,0.50,655,0.53,658,0.57,656,0.61,652,0.64,646,0.68,638,0.71,631,0.75,624,0.79,618,0.82,615,0.86,614,0.89,612,0.93,611,0.97,611,1.00,612,1.04,613,1.08,613,1.11,613,1.15,613,1.18,613,1.22,613,1.25,613,1.29,613,1.33,612,1.36,610,1.40,608,1.43,607,1.47,607,1.50,607,1.54,608,1.57,609,1.61,611,1.65,612,1.68,613,1.72,614,1.75,615,1.79,616,1.83,618,1.86,619,1.90,621,1.93,622,1.97,623,2.00,624,2.04,624,2.08,623,2.11,621,2.15,620,2.19,618,2.22,616,2.26,614,2.29,611,2.33,608,2.37,604,2.40,600,2.44,595,2.47,590,2.51,585,2.54,582,2.58,578,2.61,576,2.65,573,2.69,571,2.72,570,2.76,568,2.80,567,2.83,565,2.87,564,2.90,564,2.94,563,2.97,563,3.01,562,3.04,563,3.08,563,3.11,562,3.15,562,3.19,562,3.22,562,3.26,562,3.30,562,3.33,562,3.37,562,3.41,561,3.44,561,3.48,561,3.52,561,3.55,561,3.59,561,3.62,562,3.66,562,3.69,561,3.73,560,3.76,558,3.80,556,3.83,554,3.87,551,3.91,549,3.94,546,3.98,544,4.01,542,4.05,540,4.08,538,4.12,536,4.15,534,4.19,532,4.23,531,4.26,530,4.30,529,4.33,528,4.37,528,4.41,528,4.45,529,4.48,530,4.52,532,4.56,534,4.59,536,4.63,539,4.66,541,4.70,542,4.74,543,4.77,542,4.81,541,4.85,539,4.88,536,4.92,533,4.96,531,4.99,529,5.03,527,5.06,525,5.10,524,5.14,523,5.17,521,5.21,519,5.24,516,5.28,513,5.32,511,5.35,508,5.39,506,5.42,505,5.46,505,5.50,505,5.53,504,5.57,504,5.60,504,5.64,504,5.68,504,5.71,504,5.75,504,5.79,504,5.82,505,5.86,505,5.89,505,5.93,505,5.97,504,6.00,504,6.04,503,6.08,503,6.11,503,6.15,503,6.18,502,6.22,501,6.25,500,6.29,499,6.33,498,6.37,496,6.40,495,6.44,494,6.48,493,6.51,492,6.55,491,6.58,489,6.62,488,6.66,486,6.69,484,6.73,482,6.76,481,6.80,479,6.83,478,6.87,477,6.90,476,6.94,475,6.98,473,7.01,471,7.05,469,7.09,467,7.12,465,7.16,463,7.19,462,7.23,461,7.26,460,7.30,459,7.34,457,7.37,457,7.41,456,7.44,456,7.48,456,7.52,457,7.55,458,7.59,460,7.62,461,7.66,461,7.69,461,7.73,460,7.77,460,7.80,460,7.84,459,7.87,458,7.91,457,7.94,454,7.98,451,8.01,447,8.05,442,8.09,435,8.12,429,8.16,422,8.19,415,8.23,407,8.27,399,8.30,391,8.34,382,8.38,373,8.41,364,8.45,355,8.48,346,8.52,336,8.55,327,8.59,317,8.63,309,8.66,300,8.70,292,8.74,285,8.77,277,8.81,270,8.84,264,8.88,259,8.92,253,8.95,249,8.99,245,9.02,241,9.06,237,9.10,234,9.13,230,9.17,227,9.20,224,9.24,221,9.28,218,9.31,215,9.35,212,9.38,210,9.42,207,9.46,204,9.49,202,9.53,199,9.56,196,9.60,193,9.63,190,9.67,187,9.71,185,9.74,182,9.78,179,9.82,177,9.85,174,9.89,172,9.92,169,9.96,167,9.99,165,10.03,162,10.07,160,10.10,158,10.14,155,10.17,153,10.21,151,10.25,149,10.28,147,10.32,145,10.35,143,10.39,141,10.42,139,10.46,137,10.50,135,10.53,134,10.57,132,10.60,130,10.64,128,10.68,127,10.71,125,10.75,124,10.78,122,10.82,121,10.86,119,10.89,118,10.93,116,10.96,115,11.00,113,11.03,112,11.07,111,11.10,109,11.14,108,11.18,107,11.21,105,11.25,104,11.28,103,11.32,101,11.36,100,11.39,99,11.43,98,11.46,96,11.50,95,11.54,94,11.57,92,11.61,91,11.64,90,11.68,89,11.71,88,11.75,87,11.78,86,11.82,85,11.86,83,11.89,82,11.93,81,11.96,79,12.00,77,12.03,76,12.07,74,12.11,72,12.14,71,12.18,70,12.21,68,12.25,67,12.29,66,12.32,64,12.36,63,12.39,62,12.43,61,12.47,60,12.50,59,12.54,58,12.58,58,12.61,57,12.65,56,12.69,56,12.72,55,12.76,55,12.79,54,12.83,54,12.86,54,12.90,53,12.94,53,12.97,52,13.01,51,13.04,51,13.08,50,13.12,49,13.15,48,13.19,47,13.22,46,13.26,45,13.29,44,13.33,44,13.37,43,13.40,42,13.44,41,13.47,41,13.51,40,13.54,39,13.58,39,13.62,38,13.65,37,13.69,37,13.72,36,13.76,36,13.79,35,13.83,34,13.87,34,13.90,33,13.94,33,13.97,32,14.01,32,14.04,31,14.08,30,14.12,30,14.15,29,14.19,29,14.22,28,14.26,28,14.30,27,14.33,27,14.37,26,14.40,26,14.44,25,14.48,24,14.51,24,14.55,23,14.58,23,14.62,22,14.66,22,14.69,21,14.73,20,14.77,20,14.80,19,14.84,19,14.88,18,14.91,18,14.95,17,14.98,17,15.02,16,15.05,16,15.09,15,15.13,15,15.16,14,15.20,14,15.23,13,15.27,13,15.31,12,15.34,12,15.38,12,15.41,11,15.45,11,15.49,11,15.52,10,15.56,10,15.59,9,15.63,9,15.67,9,15.70,8,15.74,8,15.77,8,15.81,7,15.85,7,15.88,7,15.92,7,15.95,7,15.99,6,16.03,6,16.06,6,16.10,6,16.13,5,16.17,5,16.21,5,16.24,5,16.28,4,16.32,4,16.35,4,16.39,3,16.42,3,16.46,3,16.50,3];
+  
+  const pairs=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+  function chart(el,raw,o){
+    if(!el)return; const pts=pairs(raw);
+    const draw=()=>{
+      const W=el.clientWidth,H=el.clientHeight; if(!W||!H)return;
+      const narrow=W<520, m={l:narrow?42:54,r:14,t:12,b:34};
+      const X=v=>m.l+(v-o.x0)/(o.x1-o.x0)*(W-m.l-m.r), Y=v=>H-m.b-v/o.y1*(H-m.t-m.b);
+      let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+      for(let v=0;v<=o.y1;v+=o.dy){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString('en-US')}</text>`}
+      const dx=narrow?o.dx*2:o.dx;
+      for(let v=Math.ceil(o.x0/dx)*dx;v<=o.x1;v+=dx){s+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v}</text>`}
+      s+=`<text x="${W-m.r}" y="${H-2}" text-anchor="end">Time (s)</text><text x="${m.l}" y="${m.t-1}" text-anchor="start" dx="4" dy="12">Thrust (lbf)</text>`;
+      if(o.target){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.target)}" y2="${Y(o.target)}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="5 4" opacity=".7"/>`}
+      s+=`<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="${pts.filter(p=>p[0]>=o.x0&&p[0]<=o.x1).map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+      el.innerHTML=s+'</svg>';
+    };
+    const ro=new ResizeObserver(draw); ro.observe(el); draw();
+  }
+  chart(document.getElementById('chart-liq'),LIQ,{x0:-0.5,x1:15,dx:1,y1:1800,dy:300,target:1465});
+  chart(document.getElementById('chart-hyb'),HYB,{x0:0,x1:16,dx:2,y1:750,dy:150});
+
+  // ---------- engine contour (inches, from the sizing sheet) ----------
+  function contour(el){
+    if(!el)return;
+    const Rc=1.875,Lc=9.29,Rt=0.930,Lt=0.40,Re=2.08;
+    const Lcv=(Rc-Rt)/Math.tan(Math.PI/4), Ldv=(Re-Rt)/Math.tan(15*Math.PI/180);
+    const P=[[0,Rc],[Lc,Rc],[Lc+Lcv,Rt],[Lc+Lcv+Lt,Rt],[Lc+Lcv+Lt+Ldv,Re]], L=P[4][0];
+    const draw=()=>{
+      const W=el.clientWidth,H=el.clientHeight; if(!W||!H)return;
+      const narrow=W<520, pad={l:12,r:12,t:28,b:30};
+      const k=Math.min((W-pad.l-pad.r)/L,(H-pad.t-pad.b)/(2*Re)), x0=pad.l+((W-pad.l-pad.r)-L*k)/2, yc=pad.t+(H-pad.t-pad.b)/2;
+      const X=v=>x0+v*k, Yu=r=>yc-r*k, Yl=r=>yc+r*k;
+      const up=P.map(p=>X(p[0]).toFixed(1)+','+Yu(p[1]).toFixed(1)).join(' '), lo=P.slice().reverse().map(p=>X(p[0]).toFixed(1)+','+Yl(p[1]).toFixed(1)).join(' ');
+      let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+      s+=`<polygon points="${up} ${lo}" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/>`;
+      s+=`<line x1="${X(0)-6}" x2="${X(L)+6}" y1="${yc}" y2="${yc}" stroke="var(--muted)" stroke-dasharray="8 3 2 3"/>`;
+      const lab=(x,y,t,a='middle')=>s+=`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+      const dim=(xa,xb,y,t)=>{s+=`<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="var(--muted)"/><line x1="${xa}" x2="${xa}" y1="${y-4}" y2="${y+4}" stroke="var(--muted)"/><line x1="${xb}" x2="${xb}" y1="${y-4}" y2="${y+4}" stroke="var(--muted)"/>`;lab((xa+xb)/2,y-6,t)};
+      dim(X(0),X(Lc),Yu(Rc)-10,narrow?'9.3 in':'Chamber 9.3 in');
+      dim(X(0),X(L),H-8,narrow?'14.9 in':'14.9 in overall');
+      lab(X(Lc/2),yc-8,narrow?'Ø3.75':'Ø3.75 in liner bore');
+      const xt=X(Lc+Lcv+Lt/2); s+=`<line x1="${xt}" x2="${xt}" y1="${Yu(Rt)}" y2="${Yl(Rt)}" stroke="var(--accent)" stroke-width="1.5"/>`;
+      const yl=narrow?Yl(Rc)+12:Yl(Rc)-6; s+=`<line x1="${xt}" x2="${xt}" y1="${Yl(Rt)+3}" y2="${yl-12}" stroke="var(--muted)"/>`;
+      lab(xt,yl,narrow?'Ø1.86':'Ø1.86 throat');
+      lab(X(L),Yu(Re)-6,narrow?'Ø4.16':'Ø4.16 exit','end');
+      if(!narrow){lab(X(Lc)+4,Yl(Rc)+14,'45°','start');lab(X(L-Ldv/2),Yl(Re)+14,'15°')}
+      el.innerHTML=s+'</svg>';
+    };
+    const cro=new ResizeObserver(draw); cro.observe(el); draw();
+  }
+  contour(document.getElementById('contour'));
+
+  const route=()=>{if(location.hash==='#edit')enter();else openHash()};
+  addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
